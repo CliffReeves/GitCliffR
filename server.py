@@ -1,6 +1,8 @@
 from flask import Flask, render_template, request
 from weather import get_current_weather
 from waitress import serve #
+from wind_direction_converter import degrees_to_compass #
+
 
 app = Flask(__name__) # create Flask app instance
 
@@ -19,6 +21,8 @@ def get_weather():
         status = weather_data["weather"][0]["description"].capitalize(),
         temp = f"{weather_data['main']['temp']} °F",
         feels_like = f"{weather_data['main']['feels_like']} °F",
+        direction = degrees_to_compass(weather_data['wind']['deg']),
+        speed = f"{weather_data['wind']['speed']} mph",
         humidity = f"{weather_data['main']['humidity']}%")
        
     
