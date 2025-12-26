@@ -18,6 +18,7 @@ def get_weather():
     return render_template(
         "weather.html", # render the following weather_data in the weather.html template
         title = weather_data["name"],
+        country = weather_data["sys"]["country"],
         status = weather_data["weather"][0]["description"].capitalize(),
         temp = f"{weather_data['main']['temp']} °F",
         feels_like = f"{weather_data['main']['feels_like']} °F",
